@@ -1,0 +1,59 @@
+{% block title %}
+<title>Registration Page</title>
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Registration Form</h4>
+                </div>
+
+                <div class="card-body">
+                    <form action="{% url 'Register' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" value="{{data.name}}" placeholder="Enter name">
+                    </div>
+                    {{msg}}
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" value="{{data.email}}" placeholder="Enter email">
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="mb-3">
+                        <label class="form-label">contact</label>
+                        <input type="number" class="form-control" name="contact" value="{{data.contact}}" placeholder="Enter contact number">
+                    </div>
+                    {{pmsg}}
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" placeholder="Enter password">
+                    </div>
+                    <!--Confirm Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" name="CPassword" placeholder="Enter Confirm password">
+                    </div>
+                     <!-- Submit -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                            Register
+                            </button>
+                        </div>
+                             </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+{% endblock content %}

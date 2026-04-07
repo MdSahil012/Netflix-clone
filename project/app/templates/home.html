@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Login</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #7a0c0c, #000000);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-brand {
+            color: #E50914;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .login-box {
+            max-width: 450px;
+            margin: auto;
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            color: white;
+            font-weight: bold;
+        }
+
+        .login-box p {
+            color: #ccc;
+        }
+
+        .form-control {
+            background-color: #1c1c1c;
+            border: 1px solid #555;
+            color: white;
+            height: 50px;
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .btn-netflix {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+            height: 50px;
+            border: none;
+        }
+
+        .btn-netflix:hover {
+            background-color: #e50914;
+        }
+
+        .help-text {
+            color: #ccc;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .captcha-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar px-4">
+    <span>
+            <img position="relative" z-index="10" color="red" width="150px" src="{% static 'images/logo.png' %}" alt="images"></span>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="login-box">
+        <h2>Enter your info to sign in</h2>
+        <p>Or get started with a new account.</p>
+
+        <form>
+            <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Email or mobile number">
+            </div>
+
+            <button class="btn btn-netflix w-100">Continue</button>
+        </form>
+
+        <div class="help-text">
+            Get Help
+        </div>
+
+        <div class="captcha-text">
+            This page is protected by Google reCAPTCHA to ensure you're not a bot.
+        </div>
+    </div>
+
+</body>
+</html>
