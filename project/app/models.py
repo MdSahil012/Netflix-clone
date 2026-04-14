@@ -4,6 +4,6 @@ from django.db import models
 class user(models.Model):
     Name=models.CharField(max_length=100)
     Email=models.EmailField()
-    contact=models.CharField(max_length=15)
+    Contact=models.CharField(max_length=15)
     Password=models.CharField(max_length=100)
     CPassword=models.CharField(max_length=100)

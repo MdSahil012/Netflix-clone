@@ -12,32 +12,38 @@
     />
     <!-- css link  -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <style>
       /* background image  */
-      body {
-                  margin: 0;
-                  font-family: "poppins", sans-serif;
-                  background: black;
-                  background-image: url("{% static 'images/bg-image.jpg' %}");
-                  background-size: cover;
-                  background-repeat: no-repeat;
-              }
+body {
+    margin: 0px;
+    font-family: "poppins", sans-serif;
+    background: black;
+    background-image: url(https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg);
+    background-size: cover; 
+    background-repeat: no-repeat;
+    height: 250px;
+    color: white; 
+
+}
     </style>
   </head>
   <body>
   <div class="hero">
+    <div class="separate" style="position: relative;"></div>
       <div class="overlay"></div>
       <!-- Navbar -->
       <div
         class="navbar-custom d-flex justify-content-between align-items-center">
         <span>
-            <img position="relative" z-index="10" color="red" width="150px" src="{% static 'images/logo.png' %}" alt="images"></span>
+            <img position="relative" z-index="10" color="red" width="150px" src="{% static 'images/logo.png' %}" alt="Netflix Logo"></span>
         <div>
           <select>
-            <option>English</option>
-            <option>हिंदी</option>
+            <option style="color: #000; background: white;">English</option>
+            <option style="color: #000; background: white;">हिंदी</option>
           </select>
-            <button class="btn btn-red ms-2">Sign In</button>
+            <button class="btn btn-red ms-2"><a href="{% url 'Register' %}" style="color: white; text-decoration: none;">Sign In</a></button>
         </div>
       </div>
 
@@ -58,6 +64,229 @@
           <button>Get Started &gt;</button>
         </div>
     </div>
+    </div>
+    <div class="curve-container">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0,100 Q720,0 1440,100" class="curve-path"></path>
+  </svg>
+</div>
+    <!-- 2nd page  -->
+ <div class="hero">
+<div class="trending">
+    <h3 class="mb-4">Trending Now</h3>
+
+  <div class="scroll-container">
+
+        <!-- Card 1 -->
+        <div class="movie-card">
+            <span class="rank">1</span>
+            <img src="{% static 'images/1.webp' %}" alt="Trending movie 1">
+        </div>
+
+        <!-- Card 2 -->
+        <div class="movie-card">
+            <span class="rank">2</span>
+            <img src="{% static 'images/2.webp' %}" alt="Trending movie 2">
+        </div>
+
+        <!-- Card 3 -->
+        <div class="movie-card">
+            <span class="rank">3</span>
+            <img src="{% static 'images/3.webp' %}" alt="Trending movie 3">
+        </div>
+
+        <!-- Card 4 -->
+        <div class="movie-card">
+            <span class="rank">4</span>
+            <img src="{% static 'images/4.webp' %}" alt="Trending movie 4">
+        </div>
+
+        <!-- Card 5 -->
+        <div class="movie-card">
+            <span class="rank">5</span>
+            <img src="{% static 'images/5.webp' %}" alt="Trending movie 5">
+        </div>
+
+        <!-- Card 6 -->
+        <div class="movie-card">
+            <span class="rank">6</span>
+            <img src="{% static 'images/6.webp' %}" alt="Trending movie 6">
+        </div>
+         <!-- Card 3 -->
+        <div class="movie-card">
+            <span class="rank">7</span>
+            <img src="{% static 'images/7.webp' %}" alt="Trending movie 7">
+        </div>
+
+        <!-- Card 4 -->
+        <div class="movie-card">
+            <span class="rank">8</span>
+            <img src="{% static 'images/8.webp' %}" alt="Trending movie 8">
+        </div>
+
+        <!-- Card 5 -->
+        <div class="movie-card">
+            <span class="rank">9</span>
+            <img src="{% static 'images/9.webp' %}" alt="Trending movie 9">
+        </div>
+
+        <!-- Card 6 -->
+        <div class="movie-card">
+            <span class="rank">10</span>
+            <img src="{% static 'images/10.webp' %}" alt="Trending movie 10">
+        </div>
   </div>
-  </body>
+ <!-- card  -->
+    <h2 class="section-title" style="color: white;">More reasons to join</h2>
+
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card-custom">
+                <h4>Enjoy on your TV</h4>
+                <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+                <div class="icon">📺</div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card-custom">
+                <h4>Download your shows to watch offline</h4>
+                <p>Save your favourites easily and always have something to watch.</p>
+                <div class="icon-circle">⬇</div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card-custom">
+                <h4>Watch everywhere</h4>
+                <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+                <div class="icon">🎬</div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card-custom">
+                <h4>Create profiles for kids</h4>
+                <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+                <br> <br>
+                <div class="icon">😊</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+</div>
+<!-- 3rd page  -->
+    <section>
+    <h2>Frequently Asked Questions</h2>
+        <div class="faqbox">
+            <span>What is Netflix</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="faqbox"  >
+            <span>How much does Netflix cost?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>Where can I watch?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>How do I cancel?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>What can I watch on Netflix?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="faqbox">
+            <span>Is Netflix good for kids?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+            </svg>
+
+        </div>
+        </section>
+        <br>
+        <br> <br> <br>
+
+   <!-- last page      -->
+
+<div class="email-box "> <br>
+    <div class="content">
+<span>Ready to watch? Enter your email to create or restart your
+          membership.</span> <br> </br>
+          <input type="email" placeholder="Email address" />
+          <button>Get Started &gt;</button>
+        </div>
+</div>
+<div class="separation"></div>
+    <footer>
+        <p style="color: #aaa;  margin-left: 190px;" >Questions? Call 000-800-919-1743</p>
+    <div class="footer">
+        <div class="footer-item" style="margin-left: auto; margin-right: auto;">
+            <a href="https://help.netflix.com/en/node/412" target="_blank">FAQ</a>
+            <a href="https://ir.netflix.net/ir-overview/profile/default.aspx" target="_blank">Invertor Relations</a>
+            <a href="faq">Privacy</a>
+            <a href="faq">Speed Test</a>
+        </div>
+        <div class="footer-item" style="margin-left: auto; margin-right: auto;">
+            <a href="faq">Help Center</a>
+            <a href="faq">Jobs</a>
+            <a href="faq">Cookie Preferences</a>
+            <a href="faq">Legal Notices</a>
+            <a href="faq">Invertor Relations</a>
+        </div>
+        <div class="footer-item">
+            <a href="faq">Account</a>
+            <a href="faq">Way to Watch</a>
+            <a href="faq">Corporate Information</a>
+            <a href="faq">Only on Netflix</a>
+        </div>
+        <div class="footer-item">
+            <a href="faq">Media Centre</a>
+            <a href="faq">Term of Use</a>
+            <a href="faq">Contact us</a>
+            
+        </div>
+    </footer> 
+
+ <!-- Language Button -->
+    <div class="mt-3">
+       <select style="font-size: 17px;  background: #000; color: white;">
+            <option style="color: #000; background: white;">English</option>
+            <option style="color: #000; background: white;">हिंदी</option>
+          </select>
+    </div>
+    <br>
+
+    <p style="color: #aaa; margin-left: 175px; margin-right: 100px;">
+         &copy; 1997-2024
+        Netflix India
+        </p>
+
+    <p style="color: #aaa; margin-left: 175px;">
+        This page is protected by Google reCAPTCHA to ensure you're not a bot.
+    </p>
+    <br>
+    <br>
+
+</div>
+</body>
 </html>

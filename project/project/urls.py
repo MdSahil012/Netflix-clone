@@ -19,8 +19,13 @@ from django.urls import path
 from app import views
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('index/',views.index,name='index'),
-    path('last/',views.last,name='last'),
-    path('Register/',views.Register,name='Register'),
-    path('',views.home,name='home')
+    path('',views.index,name='index'),
+    path('demo/',views.demo,name='demo'),
+    path('register/',views.Register,name='Register'),
+    path('login/',views.login,name='login'),
+    path('home/',views.home,name='home'),
+    path('logout/',views.logout,name='logout'),
+    path('forget/',views.forget,name='forget'),
+    path('userdashboard/',views.userdashboard,name='userdashboard'),
+    path('admindashboard/',views.admindashboard,name='admindashboard'),
 ]
