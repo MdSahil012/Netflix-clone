@@ -1,14 +1,5 @@
-body {
-    margin: 0px;
-    font-family: "poppins", sans-serif;
-    background: black;
-    background-image: url(https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg);
-    background-size: cover; 
-    background-repeat: no-repeat;
-    height: 250px;
-    color: white;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
 
-}
 /* picture  */
 
 /* Section */
@@ -70,7 +61,7 @@ body {
         }
 
         .card-custom {
-            background: linear-gradient(135dcdeg, #1f1c3a, #2c1635);
+            background: linear-gradient(135deg, #1f1c2c, #2b1e3f);
             border-radius: 20px;
             padding: 25px;
             height: 100%;
@@ -120,41 +111,69 @@ body {
 .faq h2{
     text-align: center;
     font-size: 48px;
+    margin-bottom: 30px;
 } 
 .faq{
     display: flex;
+    flex-direction: column;
+    align-items: center;
     background: black;
     color: white;
     padding: 34px;
-    background-color: black;
-       margin-right: 100px;
-            margin-left: 100px;
+    margin-right: 100px;
+    margin-left: 100px;
 }
+.faq-item {
+    width: 100%;
+    margin: 4px 0;
+}
+
 .faqbox {
-    transition: all 1s ease-out;
+    transition: all 0.3s ease-in-out;
     display: flex;
     justify-content: space-between;
-    background-color: #3d3d3d;
-    padding: 20px;
-    max-width: 75vw;
-    margin: 34px auto;
+    align-items: center;
+    background-color: #2d2d2d;
+    padding: 24px;
     cursor: pointer;
     font-size: 24px;
     color: white;
-
 }
 
-h2{
-    text-align: space-around;
-    font-size: 25px;
-    padding: 24px;
+.faqbox:hover {
+    background-color: #414141;
+}
+
+.faqbox svg {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faqbox svg {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    background-color: #2d2d2d;
+    font-size: 24px;
     color: white;
-    margin-left: 150px;
-    font-family: "Roboto", sans-serif;
+    margin-top: 2px;
+    padding: 0 24px;
 }
 
-.faqbox:hover{
-    background-color: #3d3d3d;
+.faq-item.active .faq-answer {
+    max-height: 1000px;
+    padding: 24px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 48px;
+    padding: 24px 0;
+    color: white;
+    font-weight: 900;
 }
 
 
@@ -163,7 +182,7 @@ h2{
     color: #aaa;
     margin: 10px auto;
     margin-right: 430px;
-    max-width: 60vw;
+    max-width: 80vw;
     padding: 14px;
     margin-left: 100px;
     margin-right: 100px;
@@ -186,9 +205,9 @@ footer .question{
     display: flex;
     flex-direction: column;
     gap: 18px;
-    /* padding: 12px 0px 14px 12px; */
     margin-right: auto;
     margin-left: auto;
+    /* align-items: center; */
 
 }
 .mt-3{
@@ -257,4 +276,122 @@ footer .question{
 } 
 .curve-path:hover {
   stroke: blue;
+}
+
+/* --- Styles extracted from index.html --- */
+body {
+  margin: 0;
+  font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+  font-weight: 500;
+  background-color: black;
+  color: white;
+  width: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+}
+
+/* Hero Section */
+.hero {
+  height: 105vh;
+  position: relative;
+  color: white;
+  background-image: url("https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.hero .box{
+    opacity: 0.44;
+    height: 80vh;
+    width: 100%;
+    background-color: black;
+    position: absolute;
+    top: 0;
+}
+
+/* Dark Overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  top: 0;
+  left: 0;
+}
+
+/* Navbar */
+.navbar {
+  z-index: 10;
+}
+
+.logo {
+  color: red;
+  font-weight: bold;
+  font-size: 32px;
+}
+
+/* Center Content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+}
+
+.hero-content p {
+  font-size: 1.2rem; 
+} 
+
+/* Email Box */
+.email-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.email-box input {
+  width: 400px;
+  padding: 15px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #555;
+  color: white;
+}
+
+.email-box button {
+  background: red;
+  border: none;
+  padding: 15px 25px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .email-box {
+    flex-direction: column;
+    align-items: center;
+  }
+  .email-box input {
+    width: 90%;
+    margin-bottom: 10px;
+  }
+}
+/* line  */
+.navbar-brand{
+    width: 150px;
 }

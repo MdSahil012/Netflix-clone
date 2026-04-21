@@ -4,79 +4,215 @@
   <head>
     <meta charset="UTF-8" />
     <title>Netflix India - Watch Shows Online, Watch Movies Online</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://assets.nflxext.com/ffe/siteui/common/icons/nficon2023.ico">
+    <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- style.css  -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- bg image  -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
 
-    <!-- Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- css link  -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-    <!-- fonts  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <style>
-      /* background image  */
-body {
-    margin: 0px;
-    font-family: "poppins", sans-serif;
-    background: black;
-    background-image: url(https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg);
-    background-size: cover; 
-    background-repeat: no-repeat;
-    height: 250px;
-    color: white; 
+    body {
+      margin: 0;
+      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+      font-weight: 500;
+      background-color: black;
+      color: white;
+      width: 100%;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+    }
 
+    /* Hero Section */
+    .hero {
+      height: 105vh;
+      position: relative;
+      color: white;
+      background-image: url("https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+.hero .box{
+    opacity: 0.44;
+    height: 80vh;
+    width: 100%;
+    background-color: black;
+    position: absolute;
+    top: 0;
 }
-    </style>
-  </head>
-  <body>
-  <div class="hero">
-    <div class="separate" style="position: relative;"></div>
-      <div class="overlay"></div>
-      <!-- Navbar -->
-      <div
-        class="navbar-custom d-flex justify-content-between align-items-center">
-        <span>
-            <img position="relative" z-index="10" color="red" width="150px" src="{% static 'images/logo.png' %}" alt="Netflix Logo"></span>
-        <div>
-          <select>
-            <option style="color: #000; background: white;">English</option>
-            <option style="color: #000; background: white;">हिंदी</option>
-          </select>
-            <button class="btn btn-red ms-2"><a href="{% url 'Register' %}" style="color: white; text-decoration: none;">Sign In</a></button>
-        </div>
-      </div>
 
-      <!-- Content -->
-    <div class="content">
-        <h1>
-          Unlimited movies, TV <br />
-          shows and more
-        </h1>
-        <br />
-        <p>Starts at ₹149.Cancel at any time.</p>
-        <br />
-        <span>Ready to watch? Enter your email to create or restart your
-          membership.</span>
-        <br> <br>
-        <div class="email-box ">
-          <input type="email" placeholder="Email address" />
-          <button>Get Started &gt;</button>
-        </div>
+    /* Dark Overlay */
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      top: 0;
+      left: 0;
+      
+    }
+
+    /* Navbar */
+    .navbar {
+      z-index: 10;
+    }
+
+    .logo {
+      color: red;
+      font-weight: bold;
+      font-size: 32px;
+    }
+
+    /* Center Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem; 
+    } 
+
+    /* Email Box */
+    .email-box {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .email-box input {
+      width: 400px;
+      padding: 15px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid #555;
+      color: white;
+    }
+
+    .email-box button {
+      background: red;
+      border: none;
+      padding: 15px 25px;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media(max-width:600px){
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .email-box {
+        flex-direction: column;
+        align-items: center;
+      }
+      .email-box input {
+        width: 90%;
+        margin-bottom: 10px;
+      }
+    }
+    /* line  */
+    .navbar-brand{
+        width: 150px;
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+<div class="hero">
+<nav class="navbar navbar-dark bg-black px-4 py-2">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Left: Logo -->
+    <a class="navbar-brand m-0">
+      <img src="{% static 'images/logo.png' %}"
+           alt="Netflix"
+           style="height:40px; margin-left: 100px; height: 50px;">
+    </a>
+
+    <!-- Right Side -->
+    <div class="d-flex align-items-center gap-3">
+
+      <!-- Language Dropdown -->
+      <select class="form-select form-select-sm bg-dark text-white border-secondary"
+              style="width:auto; background: white;">
+        <option style="background-color: white; color: black;">English</option>
+        <option style="background-color: white; color: black;">हिंदी</option>
+      </select>
+
+      <!-- Sign In -->
+      <a href="{% url 'Register' %}" class="btn" style="margin-right: 100px; background: red;color: white;">Sign In</a>
+
+    </div>
+  </div>
+  <br>
+  <br>
+  </nav>
+
+
+<!-- Hero Section -->
+
+<div class="hero-content container">
+    <h1>Unlimited movies,
+        <br> shows, and more</h1>
+    <p class="mt-3 mb-2">Starts at ₹149. Cancel at any time.</p> <br>
+    <p class="mt-0 mb-4">
+      Ready to watch? Enter your email to create or restart your membership.
+    </p>    
+
+    <div class="email-box">
+      <input type="email" placeholder="Email address">
+      <button>Get Started ></button>
     </div>
     </div>
-    <div class="curve-container">
-  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
-    <path d="M0,100 Q720,0 1440,100" class="curve-path"></path>
-  </svg>
+
+<!-- Curve Separator -->
+<div style="position: absolute; bottom: 0px; left: 0; width: 100%; height: 60px; z-index: 10; background: transparent;">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+        <defs>
+            <linearGradient id="netflix-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(0, 0, 0, 1)" />
+                <stop offset="25%" stop-color="rgba(30, 27, 75, 1)" />
+                <stop offset="50%" stop-color="rgba(229, 9, 20, 1)" />
+                <stop offset="75%" stop-color="rgba(30, 27, 75, 1)" />
+                <stop offset="100%" stop-color="rgba(0, 0, 0, 1)" />
+            </linearGradient>
+            <!-- A subtle drop shadow for the glowing effect -->
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+        </defs>
+        <!-- Black fill below curve to blend with the dark background -->
+        <path d="M 0 50 Q 500 0 1000 50 L 1000 100 L 0 100 Z" fill="black" />
+        <!-- Glowing gradient line -->
+        <path d="M 0 50 Q 500 0 1000 50" fill="none" stroke="url(#netflix-grad)" stroke-width="6" filter="url(#glow)" />
+    </svg>
 </div>
-    <!-- 2nd page  -->
- <div class="hero">
+</div>
+
+ <div class="bottom-section">
 <div class="trending">
-    <h3 class="mb-4">Trending Now</h3>
+    <h3 class="mb-4" style="color: white; margin-top: 0px; margin-left: 100px;">Trending Now</h3>
 
-  <div class="scroll-container">
-
+  <div class="scroll-container" style="margin-right: 100px; margin-left: 100px;">
         <!-- Card 1 -->
         <div class="movie-card">
             <span class="rank">1</span>
@@ -137,13 +273,12 @@ body {
         </div>
   </div>
  <!-- card  -->
-    <h2 class="section-title" style="color: white;">More reasons to join</h2>
-
-    <div class="row g-4">
-
+  
+    <h2 class="section-title" style="color: white; margin-top: 0px; margin-left: 100px;">More reasons to join</h2>
+    <div class="row g-4" style="margin-left: 100px; margin-right: 100px; ">
         <!-- Card 1 -->
         <div class="col-md-6 col-lg-3">
-            <div class="card-custom">
+            <div class="card-custom" style="background: linear-gradient(135deg, #1f1c2c, #2b1e3f);">
                 <h4>Enjoy on your TV</h4>
                 <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
                 <div class="icon">📺</div>
@@ -152,7 +287,7 @@ body {
 
         <!-- Card 2 -->
         <div class="col-md-6 col-lg-3">
-            <div class="card-custom">
+            <div class="card-custom" style="background: linear-gradient(135deg, #1f1c2c, #2b1e3f);">
                 <h4>Download your shows to watch offline</h4>
                 <p>Save your favourites easily and always have something to watch.</p>
                 <div class="icon-circle">⬇</div>
@@ -160,8 +295,8 @@ body {
         </div>
 
         <!-- Card 3 -->
-        <div class="col-md-6 col-lg-3">
-            <div class="card-custom">
+        <div class="col-md-6 col-lg-3" >
+            <div class="card-custom" style="background: linear-gradient(135deg, #1f1c2c, #2b1e3f);">
                 <h4>Watch everywhere</h4>
                 <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
                 <div class="icon">🎬</div>
@@ -170,7 +305,7 @@ body {
 
         <!-- Card 4 -->
         <div class="col-md-6 col-lg-3">
-            <div class="card-custom">
+            <div class="card-custom" style="background: linear-gradient(135deg, #1f1c2c, #2b1e3f);">
                 <h4>Create profiles for kids</h4>
                 <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
                 <br> <br>
@@ -181,48 +316,77 @@ body {
     </div>
 </div>
 </div>
-</div>
+</div> <br> <br>
 <!-- 3rd page  -->
-    <section>
+    <section class="faq">
     <h2>Frequently Asked Questions</h2>
-        <div class="faqbox">
-            <span>What is Netflix</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>What is Netflix?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more – on thousands of internet-connected devices.<br><br>You can watch as much as you want, whenever you want, without a single ad – all for one low monthly price. There's always something new to discover, and new TV shows and movies are added every week!</span>
+            </div>
         </div>
-        <div class="faqbox"  >
-            <span>How much does Netflix cost?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>How much does Netflix cost?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.</span>
+            </div>
         </div>
-        <div class="faqbox">
-            <span>Where can I watch?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>Where can I watch?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.<br><br>You can also download your favourite shows with the iOS or Android app. Use downloads to watch while you're on the go and without an internet connection. Take Netflix with you anywhere.</span>
+            </div>
         </div>
-        <div class="faqbox">
-            <span>How do I cancel?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>How do I cancel?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>Netflix is flexible. There are no annoying contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime.</span>
+            </div>
         </div>
-        <div class="faqbox">
-            <span>What can I watch on Netflix?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>What can I watch on Netflix?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.</span>
+            </div>
         </div>
-        <div class="faqbox">
-            <span>Is Netflix good for kids?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
-                <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
-            </svg>
-
+        <div class="faq-item">
+            <div class="faqbox">
+                <span>Is Netflix good for kids?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                    <path d="M8 1v14M1 8h14" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="faq-answer">
+                <span>The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and films in their own space.<br><br>Kids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don’t want kids to see.</span>
+            </div>
         </div>
-        </section>
+    </section>
         <br>
         <br> <br> <br>
 
@@ -231,9 +395,9 @@ body {
 <div class="email-box "> <br>
     <div class="content">
 <span>Ready to watch? Enter your email to create or restart your
-          membership.</span> <br> </br>
-          <input type="email" placeholder="Email address" />
-          <button>Get Started &gt;</button>
+        membership.</span> <br> </br>
+        <input type="email" placeholder="Email address" />
+        <button>Get Started &gt;</button>
         </div>
 </div>
 <div class="separation"></div>
@@ -242,28 +406,26 @@ body {
     <div class="footer">
         <div class="footer-item" style="margin-left: auto; margin-right: auto;">
             <a href="https://help.netflix.com/en/node/412" target="_blank">FAQ</a>
-            <a href="https://ir.netflix.net/ir-overview/profile/default.aspx" target="_blank">Invertor Relations</a>
-            <a href="faq">Privacy</a>
-            <a href="faq">Speed Test</a>
+            <a href="https://ir.netflix.net/ir-overview/profile/default.aspx" target="_blank">Investor Relations</a>
+            <a href="https://help.netflix.com/legal/privacy" target="_blank">Privacy</a>
+            <a href="https://fast.com/" target="_blank">Speed Test</a>
         </div>
         <div class="footer-item" style="margin-left: auto; margin-right: auto;">
-            <a href="faq">Help Center</a>
-            <a href="faq">Jobs</a>
-            <a href="faq">Cookie Preferences</a>
-            <a href="faq">Legal Notices</a>
-            <a href="faq">Invertor Relations</a>
+            <a href="https://help.netflix.com/" target="_blank">Help Center</a>
+            <a href="https://jobs.netflix.com/" target="_blank">Jobs</a>
+            <a href="https://help.netflix.com/legal/privacy#cookies" target="_blank">Cookie Preferences</a>
+            <a href="https://help.netflix.com/legal/notices" target="_blank">Legal Notices</a>
         </div>
         <div class="footer-item">
-            <a href="faq">Account</a>
-            <a href="faq">Way to Watch</a>
-            <a href="faq">Corporate Information</a>
-            <a href="faq">Only on Netflix</a>
+            <a href="https://www.netflix.com/youraccount" target="_blank">Account</a>
+            <a href="https://devices.netflix.com/" target="_blank">Ways to Watch</a>
+            <a href="https://help.netflix.com/legal/corpinfo" target="_blank">Corporate Information</a>
+            <a href="https://www.netflix.com/in/" target="_blank">Only on Netflix</a>
         </div>
         <div class="footer-item">
-            <a href="faq">Media Centre</a>
-            <a href="faq">Term of Use</a>
-            <a href="faq">Contact us</a>
-            
+            <a href="https://media.netflix.com/" target="_blank">Media Centre</a>
+            <a href="https://help.netflix.com/legal/termsofuse" target="_blank">Terms of Use</a>
+            <a href="https://help.netflix.com/contactus" target="_blank">Contact Us</a>
         </div>
     </footer> 
 
@@ -288,5 +450,22 @@ body {
     <br>
 
 </div>
+<script>
+    document.querySelectorAll('.faqbox').forEach(box => {
+        box.addEventListener('click', () => {
+            const currentItem = box.parentElement;
+            const isActive = currentItem.classList.contains('active');
+            
+            // Opt-in for accordion style (one open at a time)
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (!isActive) {
+                currentItem.classList.add('active');
+            }
+        });
+    });
+</script>
 </body>
 </html>

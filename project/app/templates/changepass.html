@@ -1,0 +1,10 @@
+<h1>OTP page</h1>
+<form action="{% url 'reset' %}" method="post">
+    {% csrf_token %}
+    Enter otp: <input type="text" name="otp"><br>
+    password: <input type="password" name="password"><br>
+    cpassword: <input type="password" name="cpassword"><br>
+
+    <button type="submit">reset</button>
+
+</form>

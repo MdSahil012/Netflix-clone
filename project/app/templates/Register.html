@@ -2,165 +2,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netflix Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix - Sign Up</title>
 
-    <!-- Bootstrap 5 CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            background: linear-gradient(to bottom, #7a0c0c, #000000);
-            font-family: Arial, sans-serif;
-        }
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: url("{% static 'images/bg.jpg' %}") no-repeat center center/cover;
+    font-family: Arial, sans-serif;
+}
 
-        .navbar-brand {
-            color: #E50914;
-            font-size: 28px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
+/* Dark overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
 
-        .login-box {
-            max-width: 450px;
-            margin: auto;
-            margin-top: 120px;
-            text-align: center;
-        }
+/* Navbar */
+.navbar {
+    position: relative;
+    z-index: 2;
+}
 
-        .login-box h2 {
-            color: white;
-            font-weight: bold;
-        }
+.navbar img {
+    width: 150px;
+}
 
-        .login-box p {
-            color: #ccc;
-        }
+/* Form box */
+.form-container {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 80px;
+    background: rgba(0,0,0,0.75);
+    padding: 40px;
+    border-radius: 8px;
+}
 
-        .form-control {
-            background-color: #1c1c1c;
-            border: 1px solid #555;
-            color: white;
-            height: 50px;
-        }
+/* Heading */
+.form-container h2 {
+    color: white;
+    margin-bottom: 25px;
+}
 
-        .form-control::placeholder {
-            color: #555;
-        }
+/* Input */
+.form-control {
+    background: #333;
+    border: none;
+    color: white;
+    height: 50px;
+    margin-bottom: 15px;
+}
 
-        .btn-netflix {
-            background-color: red;
-            color: white;
-            font-weight: bold;
-            height: 50px;
-            border: none;
-        }
+.form-control::placeholder {
+    color: #aaa;
+}
 
-        .btn-netflix:hover {
-            background-color: #e50914;
-        }
+/* Button */
+.btn-netflix {
+    background: #e50914;
+    color: white;
+    font-weight: bold;
+    height: 50px;
+    border: none;
+}
 
-        .help-text {
-            color: #ccc;
-            margin-top: 20px;
-            cursor: pointer;
-        }
+.btn-netflix:hover {
+    background: #f6121d;
+}
 
-        .captcha-text {
-            font-size: 12px;
-            color: #888;
-            margin-top: 20px;
-        }
-        /* get help  */
-        .custom-dropdown {
-            background: linear-gradient(to bottom, #2b0000, #000000);
-            border: none;
-            padding: 15px;
-            width: 280px;
-        }
+/* Links */
+.extra-text {
+    color: #aaa;
+    margin-top: 15px;
+}
 
-        .custom-dropdown a {
-            color: white;
-            text-decoration: underline;
-            display: block;
-            margin-top: 10px;
-        }
+.extra-text a {
+    color: white;
+    text-decoration: none;
+}
 
-        .custom-dropdown a:hover {
-            color: #ccc;
-        }
+.extra-text a:hover {
+    text-decoration: underline;
+}
 
-        .dropdown-toggle::after {
-            display: none; /* arrow hatane ke liye */
-        }
-    </style>
+/* Footer text */
+.captcha-text {
+    font-size: 12px;
+    color: #888;
+    margin-top: 20px;
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar px-4">
-    <span>
-            <img position="relative" z-index="5" color="red" width="150px" margin-left="100" 
-            position: relative; padding: 20px; src="{% static 'images/logo.png' %}" alt="images"></span>
-            
-    </nav>
-<div style="height:1px; background: linear-gradient(red, transparent); width: 100%;"></div>
-    <!-- Login Form -->
-    <div class="login-box">
-        <a href="{% url 'login' %}">Already have an account? Sign in here.</a> <br> <br>
+<!-- Navbar -->
+<nav class="navbar px-4">
+    <img src="{% static 'images/logo.png' %}" alt="logo">
+</nav>
 
-        <form action="{% url 'Register' %}" method="POST" enctype="multipart/form-data">
-                        {% csrf_token %}
-            <!-- name  -->
-            <div class="mb-3">
-                <input name="Name" type="text" class="form-control" placeholder="Enter your Name">
-            </div>
-            <!-- email  -->
-            <div class="mb-3">
-                <input name="Email" type="email" class="form-control" placeholder="Enter your Email">
-            </div>
-            <!-- contact -->
-            <div class="mb-3">
-                <input name="Contact" type="text" class="form-control" placeholder="Enter your mobile number">
-            </div>
-            <!-- password -->
-             {{pmsg}}
-            <div class="mb-3">
-                <input name="Password" type="password" class="form-control" placeholder="Enter your password">
-            </div>
-            <!-- cpassword -->
-            <div class="mb-3">
-                <input name="CPassword" type="password" class="form-control" placeholder="Confirm your password">
-            </div>
+<!-- Form -->
+<div class="form-container">
+    <h2>Sign Up</h2>
 
+    <form method="POST">
+        {% csrf_token %}
 
-            <button class="btn btn-netflix w-100" type="submit">Continue</button>
-            <br>
-        </form>
+        <input type="text" class="form-control" name="Name" placeholder="Full Name" required>
+        <input type="email" class="form-control" name="Email" placeholder="Email" required>
+        <input type="password" class="form-control" name="Password" placeholder="Password" required>
+        <input type="password" class="form-control" name="CPassword" placeholder="Confirm Password" required>
 
+        <button type="submit" class="btn btn-netflix w-100 mt-2">Sign Up</button>
+    </form>
 
-        <body class="bg-dark text-white p-5">
-        <div class="dropdown">
-        <button class="btn text-white" type="button" data-bs-toggle="dropdown">
-            Get Help ⌃
-        </button>
-
-        <!-- <div class="dropdown-menu custom-dropdown">
-            <a href="#">Forgot email or mobile number?</a>
-            <a href="#">Learn more about sign-in</a> -->
-             <div class="captcha-text">
-            This page is protected by Google reCAPTCHA to ensure you're not a bot.
-        </div>
-        <!-- </div> -->
-        </div>
-
-        <br>
-        <br>
+    <div class="extra-text">
+        Already have an account? <a href="{% url 'login' %}">Sign in</a>
     </div>
+
+    <div class="captcha-text">
+        This page is protected by Google reCAPTCHA to ensure you're not a bot.
+    </div>
+
+</div>
 
 </body>
 </html>
