@@ -10,10 +10,6 @@ def index(req):
     return render(req, 'index.html')
 
 
-def demo(req):
-    return render(req, 'demo.html')
-
-
 def login(req):
     if req.method=='POST':
         Email=req.POST.get('email')

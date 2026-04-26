@@ -10,129 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- style.css  -->
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  <!-- bg image  -->
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
-
-    body {
-      margin: 0;
-      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
-      font-weight: 500;
-      background-color: black;
-      color: white;
-      width: 100%;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
-    }
-
-    /* Hero Section */
-    .hero {
-      height: 105vh;
-      position: relative;
-      color: white;
-      background-image: url("https://res.cloudinary.com/dckwndrqi/image/upload/q_auto/f_auto/v1775971624/netflix_bg-img_hgbwdt.jpg");
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
-    }
-.hero .box{
-    opacity: 0.44;
-    height: 80vh;
-    width: 100%;
-    background-color: black;
-    position: absolute;
-    top: 0;
-}
-
-    /* Dark Overlay */
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.7);
-      top: 0;
-      left: 0;
-      
-    }
-
-    /* Navbar */
-    .navbar {
-      z-index: 10;
-    }
-
-    .logo {
-      color: red;
-      font-weight: bold;
-      font-size: 32px;
-    }
-
-    /* Center Content */
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      top: 50%;
-      transform: translateY(-50%);
-      
-    }
-
-    .hero-content h1 {
-      font-size: 3.5rem;
-      font-weight: 900;
-      font-family: 'Netflix Sans', 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
-    }
-
-    .hero-content p {
-      font-size: 1.2rem; 
-    } 
-
-    /* Email Box */
-    .email-box {
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-    }
-
-    .email-box input {
-      width: 400px;
-      padding: 15px;
-      background: rgba(0,0,0,0.6);
-      border: 1px solid #555;
-      color: white;
-    }
-
-    .email-box button {
-      background: red;
-      border: none;
-      padding: 15px 25px;
-      color: white;
-      font-weight: bold;
-    }
-
-    /* Responsive */
-    @media(max-width:600px){
-      .hero-content h1 {
-        font-size: 2rem;
-      }
-      .email-box {
-        flex-direction: column;
-        align-items: center;
-      }
-      .email-box input {
-        width: 90%;
-        margin-bottom: 10px;
-      }
-    }
-    /* line  */
-    .navbar-brand{
-        width: 150px;
-    }
-  </style>
+  <!-- End head styles -->
 </head>
 <body>
 <!-- Navbar -->
@@ -141,14 +19,14 @@
   <div class="container-fluid d-flex align-items-center justify-content-between">
 
     <!-- Left: Logo -->
-    <a class="navbar-brand m-0">
+    <a class="navbar-brand m-0 ms-md-5 ms-3">
       <img src="{% static 'images/logo.png' %}"
            alt="Netflix"
-           style="height:40px; margin-left: 100px; height: 50px;">
+           style="height: 50px;">
     </a>
 
     <!-- Right Side -->
-    <div class="d-flex align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3 me-md-5 me-3">
 
       <!-- Language Dropdown -->
       <select class="form-select form-select-sm bg-dark text-white border-secondary"
@@ -158,7 +36,7 @@
       </select>
 
       <!-- Sign In -->
-      <a href="{% url 'Register' %}" class="btn" style="margin-right: 100px; background: red;color: white;">Sign In</a>
+      <a href="{% url 'Register' %}" class="btn" style="background: red;color: white;">Sign In</a>
 
     </div>
   </div>
@@ -169,10 +47,10 @@
 
 <!-- Hero Section -->
 
-<div class="hero-content container">
+<div class="hero-content container px-3">
     <h1>Unlimited movies,
         <br> shows, and more</h1>
-    <p class="mt-3 mb-2">Starts at ₹149. Cancel at any time.</p> <br>
+    <p class="mt-3 mb-2">Starts at ₹149. Cancel at any time.</p>
     <p class="mt-0 mb-4">
       Ready to watch? Enter your email to create or restart your membership.
     </p>    
@@ -209,10 +87,10 @@
 </div>
 
  <div class="bottom-section">
-<div class="trending">
-    <h3 class="mb-4" style="color: white; margin-top: 0px; margin-left: 100px;">Trending Now</h3>
+<div class="trending px-md-5 px-3">
+    <h3 class="mb-4" style="color: white; margin-top: 0px;">Trending Now</h3>
 
-  <div class="scroll-container" style="margin-right: 100px; margin-left: 100px;">
+  <div class="scroll-container pb-4">
         <!-- Card 1 -->
         <div class="movie-card">
             <span class="rank">1</span>
@@ -273,9 +151,8 @@
         </div>
   </div>
  <!-- card  -->
-  
-    <h2 class="section-title" style="color: white; margin-top: 0px; margin-left: 100px;">More reasons to join</h2>
-    <div class="row g-4" style="margin-left: 100px; margin-right: 100px; ">
+    <h2 class="section-title mt-5" style="color: white;">More reasons to join</h2>
+    <div class="row g-4 mb-5">
         <!-- Card 1 -->
         <div class="col-md-6 col-lg-3">
             <div class="card-custom" style="background: linear-gradient(135deg, #1f1c2c, #2b1e3f);">
@@ -316,10 +193,10 @@
     </div>
 </div>
 </div>
-</div> <br> <br>
+</div>
 <!-- 3rd page  -->
-    <section class="faq">
-    <h2>Frequently Asked Questions</h2>
+    <section class="faq mt-5">
+    <h2 class="text-md-start text-center w-100 mb-4" style="font-size: 24px; font-weight: 500; color: white;">Frequently Asked Questions</h2>
         <div class="faq-item">
             <div class="faqbox">
                 <span>What is Netflix?</span>
@@ -401,53 +278,45 @@
         </div>
 </div>
 <div class="separation"></div>
-    <footer>
-        <p style="color: #aaa;  margin-left: 190px;" >Questions? Call 000-800-919-1743</p>
-    <div class="footer">
-        <div class="footer-item" style="margin-left: auto; margin-right: auto;">
-            <a href="https://help.netflix.com/en/node/412" target="_blank">FAQ</a>
-            <a href="https://ir.netflix.net/ir-overview/profile/default.aspx" target="_blank">Investor Relations</a>
-            <a href="https://help.netflix.com/legal/privacy" target="_blank">Privacy</a>
-            <a href="https://fast.com/" target="_blank">Speed Test</a>
+    <footer class="footer-container">
+        <p class="mb-4">Questions? Call 000-800-919-1743</p>
+        <div class="footer">
+            <div class="footer-item">
+                <a href="https://help.netflix.com/en/node/412" target="_blank">FAQ</a>
+                <a href="https://ir.netflix.net/ir-overview/profile/default.aspx" target="_blank">Investor Relations</a>
+                <a href="https://help.netflix.com/legal/privacy" target="_blank">Privacy</a>
+                <a href="https://fast.com/" target="_blank">Speed Test</a>
+            </div>
+            <div class="footer-item">
+                <a href="https://help.netflix.com/" target="_blank">Help Center</a>
+                <a href="https://jobs.netflix.com/" target="_blank">Jobs</a>
+                <a href="https://help.netflix.com/legal/privacy#cookies" target="_blank">Cookie Preferences</a>
+                <a href="https://help.netflix.com/legal/notices" target="_blank">Legal Notices</a>
+            </div>
+            <div class="footer-item">
+                <a href="https://www.netflix.com/youraccount" target="_blank">Account</a>
+                <a href="https://devices.netflix.com/" target="_blank">Ways to Watch</a>
+                <a href="https://help.netflix.com/legal/corpinfo" target="_blank">Corporate Information</a>
+                <a href="https://www.netflix.com/in/" target="_blank">Only on Netflix</a>
+            </div>
+            <div class="footer-item">
+                <a href="https://media.netflix.com/" target="_blank">Media Centre</a>
+                <a href="https://help.netflix.com/legal/termsofuse" target="_blank">Terms of Use</a>
+                <a href="https://help.netflix.com/contactus" target="_blank">Contact Us</a>
+            </div>
+        </div> 
+
+        <!-- Language Button -->
+        <div class="mt-4 mb-4">
+           <select class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto; display: inline-block;">
+                <option>English</option>
+                <option>हिंदी</option>
+            </select>
         </div>
-        <div class="footer-item" style="margin-left: auto; margin-right: auto;">
-            <a href="https://help.netflix.com/" target="_blank">Help Center</a>
-            <a href="https://jobs.netflix.com/" target="_blank">Jobs</a>
-            <a href="https://help.netflix.com/legal/privacy#cookies" target="_blank">Cookie Preferences</a>
-            <a href="https://help.netflix.com/legal/notices" target="_blank">Legal Notices</a>
-        </div>
-        <div class="footer-item">
-            <a href="https://www.netflix.com/youraccount" target="_blank">Account</a>
-            <a href="https://devices.netflix.com/" target="_blank">Ways to Watch</a>
-            <a href="https://help.netflix.com/legal/corpinfo" target="_blank">Corporate Information</a>
-            <a href="https://www.netflix.com/in/" target="_blank">Only on Netflix</a>
-        </div>
-        <div class="footer-item">
-            <a href="https://media.netflix.com/" target="_blank">Media Centre</a>
-            <a href="https://help.netflix.com/legal/termsofuse" target="_blank">Terms of Use</a>
-            <a href="https://help.netflix.com/contactus" target="_blank">Contact Us</a>
-        </div>
+
+        <p class="mb-2">Netflix India</p>
+        <p class="mb-5 pb-5">This page is protected by Google reCAPTCHA to ensure you're not a bot.</p>
     </footer> 
-
- <!-- Language Button -->
-    <div class="mt-3">
-       <select style="font-size: 17px;  background: #000; color: white;">
-            <option style="color: #000; background: white;">English</option>
-            <option style="color: #000; background: white;">हिंदी</option>
-          </select>
-    </div>
-    <br>
-
-    <p style="color: #aaa; margin-left: 175px; margin-right: 100px;">
-         &copy; 1997-2024
-        Netflix India
-        </p>
-
-    <p style="color: #aaa; margin-left: 175px;">
-        This page is protected by Google reCAPTCHA to ensure you're not a bot.
-    </p>
-    <br>
-    <br>
 
 </div>
 <script>

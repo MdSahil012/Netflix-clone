@@ -20,7 +20,6 @@ from app import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.index,name='index'),
-    path('demo/',views.demo,name='demo'),
     path('Register/', views.Register, name='Register'),
     path('login/',views.login,name='login'),
     path('home/',views.home,name='home'),
